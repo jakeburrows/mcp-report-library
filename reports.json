@@ -24,21 +24,23 @@
   },
   {
     "id": "claude-artifact-G2LmbhKVBpAusdFAtwySx5",
-    "title": "MCPレポート（内容未確認）",
-    "brand": "",
-    "industry": "",
-    "department": "",
-    "use_case": "",
-    "market": "",
-    "language": "",
+    "title": "乃村工藝社様向け 施設口コミ評価レポート（サンプル）",
+    "brand": "乃村工藝社",
+    "industry": "施設・エンタメ",
+    "department": "企画・マーケティング",
+    "use_case": "口コミ分析・ベンチマーク比較（VoC）",
+    "market": "日本",
+    "language": "日本語",
     "date_added": "2026-12-03",
-    "description": "Claude上の公開アーティファクト。ページがログインまたはボット判定のため、タイトル・対象ブランド・本文をまだ確認できていません。",
+    "description": "カップヌードルミュージアム／アンパンマンこどもミュージアム6施設の口コミを5トピックで比較。チャネル別の評価差も可視化",
     "url": "https://claude.ai/artifact/G2LmbhKVBpAusdFAtwySx5",
-    "logo": "",
+    "logo": "assets/logos/nomura.svg",
     "thumbnail": "",
     "tags": [
-      "未確認",
-      "Claude"
+      "施設",
+      "口コミ",
+      "競合比較",
+      "ミュージアム"
     ]
   }
 ]
