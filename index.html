@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MCPレポート ライブラリ | Meltwater CA Japan</title>
+<link rel="icon" href="data:,">
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --teal:#28BBBB; --teal-m:#00A7A5; --teal-d:#1C7070; --gray:#F0F4F4; --ink:#1A1A1A;
+  --t1:#E1EFF0; --t2:#C0EBEB; --t3:#A3DFDF; --purple:#B627A1; --p1:#F0D4EC; --p2:#E0A6D7;
+  --muted:#4d5f5f;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--gray);color:var(--ink);line-height:1.6;
+  font-family:"Zen Kaku Gothic New","Noto Sans JP","Hiragino Sans","Yu Gothic","Meiryo",sans-serif}
+header{background:var(--teal-d);color:#fff}
+.wrap{max-width:1200px;margin:0 auto;padding:0 20px}
+.head{display:flex;flex-direction:column;gap:14px;padding:22px 0 26px}
+.logo{height:26px;width:auto;align-self:flex-start}
+h1{margin:0;font-size:clamp(1.5rem,3.2vw,2.1rem);font-weight:700;letter-spacing:.02em;line-height:1.3}
+h1 small{display:block;font-size:.8rem;font-weight:500;color:var(--t3);letter-spacing:.06em;margin-top:2px}
+.lead{margin:0;max-width:44em;color:var(--t1);font-size:.95rem}
+.panel{background:#fff;border-bottom:3px solid var(--teal);position:sticky;top:0;z-index:5;box-shadow:0 2px 8px rgba(0,0,0,.05)}
+.controls{padding:14px 0 12px;display:grid;gap:10px}
+.search{position:relative}
+.search input{width:100%;font:inherit;font-size:1rem;padding:11px 14px 11px 40px;border:1.5px solid var(--t3);border-radius:8px;background:#fff;color:var(--ink)}
+.search input:focus,select:focus,.chip:focus-visible,.card:focus-visible,.btn:focus-visible{outline:3px solid var(--teal);outline-offset:1px}
+.search svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:18px;height:18px;stroke:var(--teal-d);fill:none;stroke-width:2}
+.filters{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.field label{display:block;font-size:.72rem;font-weight:700;color:var(--teal-d);margin:0 0 2px;letter-spacing:.03em}
+.field label span{font-weight:500;color:var(--muted)}
+select{width:100%;font:inherit;font-size:.9rem;padding:8px 28px 8px 10px;border:1.5px solid var(--t3);border-radius:8px;background:#fff;color:var(--ink);
+  appearance:none;-webkit-appearance:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%231C7070' stroke-width='2' fill='none'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 10px center}
+select.on{border-color:var(--teal-m);background-color:var(--t1);font-weight:700}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}
+.count{font-weight:700;font-size:.95rem}
+.count b{color:var(--teal-d);font-size:1.25rem}
+.chips{display:flex;flex-wrap:wrap;gap:6px;flex:1}
+.chip{font:inherit;font-size:.78rem;border:0;cursor:pointer;background:var(--t2);color:var(--teal-d);padding:3px 10px;border-radius:99px;font-weight:700}
+.chip::after{content:" ×"}
+.bar .sort{display:flex;align-items:center;gap:6px;font-size:.78rem;color:var(--muted)}
+.bar .sort select{width:auto;padding:5px 26px 5px 8px;font-size:.82rem}
+.btn{font:inherit;font-size:.82rem;font-weight:700;color:var(--teal-d);background:none;border:1.5px solid var(--teal-m);border-radius:8px;padding:4px 12px;cursor:pointer}
+.btn:hover{background:var(--t1)}
+main{padding:22px 0 56px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:18px}
+.card{display:flex;flex-direction:column;background:#fff;border-radius:12px;overflow:hidden;text-decoration:none;color:inherit;
+  border:1px solid #dbe5e5;transition:transform .15s,box-shadow .15s}
+.card:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(28,112,112,.18)}
+.thumb{aspect-ratio:16/8;background:var(--teal-d);position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.thumb .ph{color:#fff;font-weight:700;font-size:1.6rem;letter-spacing:.02em;padding:0 16px;text-align:center;line-height:1.25}
+.thumb .badge{position:absolute;left:10px;top:10px;background:#fff;color:var(--teal-d);font-size:.7rem;font-weight:700;border-radius:99px;padding:2px 10px}
+.body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.card h2{margin:0;font-size:1.02rem;line-height:1.45;font-weight:700}
+.card p{margin:0;font-size:.86rem;color:var(--muted)}
+.meta{display:flex;flex-wrap:wrap;gap:5px}
+.pill{font-size:.72rem;font-weight:700;border-radius:4px;padding:1px 8px}
+.pill.i{background:var(--t1);color:var(--teal-d)}
+.pill.d{background:var(--t2);color:var(--teal-d)}
+.pill.u{background:var(--p1);color:#7d1a6d}
+.tags{display:flex;flex-wrap:wrap;gap:4px 8px;font-size:.74rem;color:var(--muted)}
+.tags span::before{content:"#"}
+.foot{margin-top:auto;padding-top:8px;display:flex;justify-content:space-between;align-items:center;font-size:.76rem;color:var(--muted);border-top:1px solid #edf2f2}
+.open{color:var(--teal-d);font-weight:700}
+.empty,.err{background:#fff;border-radius:12px;padding:32px;text-align:center;color:var(--muted)}
+.err{border:2px solid var(--purple);color:var(--ink)}
+footer{padding:20px 0 36px;font-size:.76rem;color:var(--muted);text-align:center}
+@media(max-width:980px){.filters{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:640px){
+  .wrap{padding:0 14px}
+  .filters{grid-template-columns:repeat(2,1fr)}
+  .panel{position:static}
+  .grid{grid-template-columns:1fr}
+  .head{padding:16px 0 20px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap head">
+    <img class="logo" src="assets/mw_logo_white_landscape.png" alt="Meltwater">
+    <h1>MCPレポート ライブラリ<small>MCP Report Library ・ Meltwater CA Japan</small></h1>
+    <p class="lead">Meltwater MCPで作成したレポートを、業種・部署・ユースケースから探せます。カードをクリックすると、レポートが新しいタブで開きます。</p>
+  </div>
+</header>
+
+<div class="panel">
+  <div class="wrap controls">
+    <div class="search">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+      <input id="q" type="search" placeholder="ブランド名・キーワードで検索" aria-label="キーワード検索 Search" autocomplete="off">
+    </div>
+    <div class="filters" id="filters"></div>
+    <div class="bar">
+      <div class="count" id="count" aria-live="polite"></div>
+      <div class="chips" id="active"></div>
+      <label class="sort">並び順 <select id="sort" aria-label="並び順 Sort">
+        <option value="new">追加日が新しい順</option>
+        <option value="old">追加日が古い順</option>
+        <option value="title">タイトル順</option>
+      </select></label>
+      <button class="btn" id="reset" type="button" hidden>条件をクリア</button>
+    </div>
+  </div>
+</div>
+
+<main class="wrap">
+  <div class="grid" id="grid"></div>
+  <div id="msg"></div>
+</main>
+<footer class="wrap">レポートの追加方法は README.md をご覧ください ・ データ：Meltwater</footer>
+
+<script>
+(function(){
+  // Filter definitions: key in reports.json, Japanese label, English secondary
+  var FILTERS=[
+    {key:"industry",  ja:"業種",           en:"Industry"},
+    {key:"department",ja:"部署",           en:"Department"},
+    {key:"use_case",  ja:"ユースケース",   en:"Use case"},
+    {key:"market",    ja:"対象市場",       en:"Market"},
+    {key:"language",  ja:"言語",           en:"Language"}
+  ];
+  var all=[], state={q:"",sort:"new"};
+  FILTERS.forEach(function(f){state[f.key]=""});
+  var $=function(id){return document.getElementById(id)};
+  var esc=function(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]})};
+  var norm=function(s){return String(s||"").toLowerCase().normalize("NFKC")};
+
+  function haystack(r){
+    return norm([r.title,r.brand,r.industry,r.department,r.use_case,r.market,r.language,r.description].concat(r.tags||[]).join(" "));
+  }
+  function matches(r,skip){
+    for(var i=0;i<FILTERS.length;i++){
+      var k=FILTERS[i].key;
+      if(k!==skip&&state[k]&&r[k]!==state[k])return false;
+    }
+    if(state.q){
+      var words=norm(state.q).split(/\s+/).filter(Boolean), h=r._h;
+      for(var j=0;j<words.length;j++) if(h.indexOf(words[j])<0) return false;
+    }
+    return true;
+  }
+  function buildFilters(){
+    var el=$("filters"); el.innerHTML="";
+    FILTERS.forEach(function(f){
+      var counts={};
+      all.forEach(function(r){ if(r[f.key] && matches(r,f.key)) counts[r[f.key]]=(counts[r[f.key]]||0)+1; });
+      if(state[f.key] && !counts[state[f.key]]) counts[state[f.key]]=0;
+      var vals=Object.keys(counts).sort(function(a,b){return a.localeCompare(b,"ja")});
+      var d=document.createElement("div"); d.className="field";
+      var opts='<option value="">すべて</option>'+vals.map(function(v){
+        return '<option value="'+esc(v)+'"'+(state[f.key]===v?" selected":"")+'>'+esc(v)+' ('+counts[v]+')</option>';
+      }).join("");
+      d.innerHTML='<label for="f_'+f.key+'">'+f.ja+' <span>'+f.en+'</span></label><select id="f_'+f.key+'"'+(state[f.key]?' class="on"':'')+'>'+opts+'</select>';
+      el.appendChild(d);
+      d.querySelector("select").addEventListener("change",function(e){state[f.key]=e.target.value;render();});
+    });
+  }
+  function card(r){
+    var thumb=r.thumbnail
+      ? '<img src="'+esc(r.thumbnail)+'" alt="" loading="lazy">'
+      : '<div class="ph">'+esc(r.brand||r.title)+'</div>';
+    var tags=(r.tags||[]).map(function(t){return '<span>'+esc(t)+'</span>'}).join("");
+    return '<a class="card" href="'+esc(r.url)+'" target="_blank" rel="noopener noreferrer">'
+      +'<div class="thumb">'+thumb+(r.language?'<span class="badge">'+esc(r.language)+'</span>':'')+'</div>'
+      +'<div class="body"><h2>'+esc(r.title)+'</h2>'
+      +'<div class="meta">'
+        +(r.industry?'<span class="pill i">'+esc(r.industry)+'</span>':'')
+        +(r.department?'<span class="pill d">'+esc(r.department)+'</span>':'')
+        +(r.use_case?'<span class="pill u">'+esc(r.use_case)+'</span>':'')
+      +'</div>'
+      +'<p>'+esc(r.description)+'</p>'
+      +(tags?'<div class="tags">'+tags+'</div>':'')
+      +'<div class="foot"><span>'+esc(r.market||"")+(r.date_added?' ・ '+esc(r.date_added):'')+'</span><span class="open">開く ↗</span></div>'
+      +'</div></a>';
+  }
+  function render(){
+    var list=all.filter(function(r){return matches(r)});
+    list.sort(function(a,b){
+      if(state.sort==="title")return a.title.localeCompare(b.title,"ja");
+      var c=(a.date_added||"").localeCompare(b.date_added||"");
+      return state.sort==="old"?c:-c;
+    });
+    $("grid").innerHTML=list.map(card).join("");
+    $("msg").innerHTML=list.length?"":'<div class="empty">条件に一致するレポートがありません。条件を変更してください。<br>No reports match.</div>';
+    $("count").innerHTML='<b>'+list.length+'</b> 件 <span style="font-weight:500;color:var(--muted);font-size:.8rem">/ 全'+all.length+'件</span>';
+    var act=[];
+    FILTERS.forEach(function(f){ if(state[f.key]) act.push('<button type="button" class="chip" data-k="'+f.key+'" aria-label="'+esc(f.ja)+'の絞り込みを解除">'+esc(state[f.key])+'</button>'); });
+    $("active").innerHTML=act.join("");
+    $("reset").hidden=!(act.length||state.q);
+    buildFilters();
+    var u=new URLSearchParams(); if(state.q)u.set("q",state.q);
+    FILTERS.forEach(function(f){if(state[f.key])u.set(f.key,state[f.key])});
+    if(state.sort!=="new")u.set("sort",state.sort);
+    try{history.replaceState(null,"",u.toString()?"?"+u:location.pathname)}catch(e){}
+  }
+  $("q").addEventListener("input",function(e){state.q=e.target.value;render();});
+  $("sort").addEventListener("change",function(e){state.sort=e.target.value;render();});
+  $("active").addEventListener("click",function(e){var k=e.target.getAttribute&&e.target.getAttribute("data-k"); if(k){state[k]="";render();}});
+  $("reset").addEventListener("click",function(){state.q="";$("q").value="";FILTERS.forEach(function(f){state[f.key]=""});render();});
+
+  fetch("reports.json",{cache:"no-cache"}).then(function(r){ if(!r.ok)throw new Error(r.status); return r.json(); }).then(function(data){
+    all=data.filter(function(r){return r&&r.url&&r.title});
+    all.forEach(function(r){r._h=haystack(r)});
+    var p=new URLSearchParams(location.search);
+    if(p.get("q")){state.q=p.get("q");$("q").value=state.q;}
+    FILTERS.forEach(function(f){if(p.get(f.key))state[f.key]=p.get(f.key)});
+    if(p.get("sort")){state.sort=p.get("sort");$("sort").value=state.sort;}
+    render();
+  }).catch(function(err){
+    $("msg").innerHTML='<div class="err">reports.json を読み込めませんでした。<br>ファイルを直接開かず、公開URL（GitHub Pages）またはローカルサーバー経由で開いてください。<br><small>'+esc(err.message||err)+'</small></div>';
+  });
+})();
+</script>
+</body>
+</html>
