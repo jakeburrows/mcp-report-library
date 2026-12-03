@@ -28,7 +28,8 @@ Meltwater MCPで作成したレポートを、業種・部署・ユースケー�
   "date_added": "2026-12-10",
   "description": "一行の説明です。",
   "url": "https://app.meltwater.com/a/artifact/mira/sh_xxxxxxxx",
-  "thumbnail": "assets/thumbs/brand-usecase-002.png",
+  "logo": "assets/logos/brand-slug.svg",
+  "thumbnail": "",
   "tags": ["タグ1", "タグ2"]
 }
 ```
@@ -37,13 +38,22 @@ Meltwater MCPで作成したレポートを、業種・部署・ユースケー�
 |---|---|---|
 | `id` | ○ | 重複しない文字列 |
 | `title` | ○ | カードの見出し |
-| `brand` | | ブランド・企業名（サムネイル未設定時にカードに大きく表示） |
+| `brand` | | ブランド・企業名（ロゴ未設定時にカード画像へ大きく表示） |
 | `industry` / `department` / `use_case` / `market` / `language` | | 絞り込みの選択肢。**表記を揃えてください**（例：「小売」と「リテール」を混在させない）。新しい値を入れると、選択肢に自動で追加されます |
 | `date_added` | | `YYYY-MM-DD`。並び順に使用 |
 | `description` | | 一行の説明 |
 | `url` | ○ | レポートのURL（新しいタブで開きます） |
-| `thumbnail` | | 画像のパス（例 `assets/thumbs/xxx.png`）。空なら、ブランド名のカードになります |
+| `logo` | | ブランドロゴのパス（例 `assets/logos/ray-ban.svg`）。カード画像に使います。**できる限り入れてください** |
+| `thumbnail` | | 任意。レポート画面のスクリーンショットなど（現状カード画像には使いません） |
 | `tags` | | 検索に使うキーワードの配列 |
+
+### ロゴの入れ方
+
+1. Google 画像検索や公式サイト、Wikimedia Commons などで、そのレポートの対象ブランドのロゴを探す。
+2. 公式のワードマークを優先する。背景が透明な SVG または PNG（トレードマークの改変はしない）。
+3. `assets/logos/<slug>.svg` または `.png` として保存する。スラッグは英小文字とハイフン（例：`ray-ban.svg`、`sony.svg`）。
+4. `reports.json` の該当エントリに `"logo": "assets/logos/<slug>.svg"` を書く。
+5. `logo` が空の場合、カード画像はブランド名（なければタイトル）のタイルになります。
 
 追加後はJSONの書式（カンマ・引用符）を確認してください。例：`python3 -m json.tool reports.json`
 
@@ -62,5 +72,5 @@ python3 -m http.server 8000
 
 ## 注意
 
-- レポートのリンク先（Meltwater Mira）は、閲覧にMeltwaterへのサインインが必要な場合があります。
+- レポートのリンク先（Meltwater Mira や Claude のアーティファクト）は、閲覧にサインインが必要な場合があります。
 - ページには `noindex` を設定しています。社内共有用です。

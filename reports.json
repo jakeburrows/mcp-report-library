@@ -12,6 +12,33 @@
     "description": "Ray-Banを対象にした、標準的なブランドモニタリングのMCPレポート（Mira）です。",
     "url": "https://app.meltwater.com/a/artifact/mira/sh_01M8XR62E8RTEGS4FFXBVMYACS",
     "thumbnail": "",
-    "tags": ["Ray-Ban", "ブランドモニタリング", "アイウェア", "ファッション", "標準版", "Mira"]
+    "tags": [
+      "Ray-Ban",
+      "ブランドモニタリング",
+      "アイウェア",
+      "ファッション",
+      "標準版",
+      "Mira"
+    ],
+    "logo": "assets/logos/ray-ban.svg"
+  },
+  {
+    "id": "claude-artifact-G2LmbhKVBpAusdFAtwySx5",
+    "title": "MCPレポート（内容未確認）",
+    "brand": "",
+    "industry": "",
+    "department": "",
+    "use_case": "",
+    "market": "",
+    "language": "",
+    "date_added": "2026-12-03",
+    "description": "Claude上の公開アーティファクト。ページがログインまたはボット判定のため、タイトル・対象ブランド・本文をまだ確認できていません。",
+    "url": "https://claude.ai/artifact/G2LmbhKVBpAusdFAtwySx5",
+    "logo": "",
+    "thumbnail": "",
+    "tags": [
+      "未確認",
+      "Claude"
+    ]
   }
 ]
